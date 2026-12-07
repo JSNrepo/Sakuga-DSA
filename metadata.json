@@ -1,0 +1,6 @@
+{
+  "name": "Sakuga DSA Trail",
+  "description": "An anime-styled horizontal adventure map for mastering the Top 50 DSA LeetCode problems across 12 vibrant pattern stages with Sakuga VFX components.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
