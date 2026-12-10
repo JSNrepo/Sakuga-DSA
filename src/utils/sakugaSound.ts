@@ -435,6 +435,73 @@ class SakugaSoundEngine {
       peakGain: 0.2,
     });
   }
+
+  /** Snappy stopwatch click + focus ping when starting a problem think timer */
+  public playTimerStart(): void {
+    const audio = this.ensureContext();
+    if (!audio) return;
+    const { ctx, out } = audio;
+    const now = ctx.currentTime;
+
+    this.playFilteredNoise(ctx, out, {
+      startTime: now,
+      duration: 0.025,
+      startFreq: 2600,
+      endFreq: 1400,
+      q: 3.2,
+      peakGain: 0.2,
+    });
+    this.playTone(ctx, out, {
+      type: 'sine',
+      startFreq: 587.33,
+      startTime: now + 0.015,
+      duration: 0.11,
+      peakGain: 0.2,
+      attack: 0.005,
+    });
+    this.playTone(ctx, out, {
+      type: 'triangle',
+      startFreq: 880,
+      startTime: now + 0.075,
+      duration: 0.18,
+      peakGain: 0.22,
+      attack: 0.005,
+    });
+  }
+
+  /** Distinct warm anime chime when the 20/30-minute think timer finishes */
+  public playTimerExpired(): void {
+    const audio = this.ensureContext();
+    if (!audio) return;
+    const { ctx, out } = audio;
+    const now = ctx.currentTime;
+
+    // Classic 4-note school-bell / shrine-chime cadence (Westminster-inspired anime cue)
+    const chimeNotes = [
+      { freq: 880, t: 0.0, dur: 0.34 },
+      { freq: 698.46, t: 0.22, dur: 0.34 },
+      { freq: 783.99, t: 0.44, dur: 0.34 },
+      { freq: 523.25, t: 0.68, dur: 0.55 },
+    ];
+    chimeNotes.forEach(({ freq, t, dur }) => {
+      this.playTone(ctx, out, {
+        type: 'triangle',
+        startFreq: freq,
+        startTime: now + t,
+        duration: dur,
+        peakGain: 0.28,
+        attack: 0.008,
+      });
+      this.playTone(ctx, out, {
+        type: 'sine',
+        startFreq: freq * 2,
+        startTime: now + t + 0.01,
+        duration: dur * 0.7,
+        peakGain: 0.1,
+        attack: 0.01,
+      });
+    });
+  }
 }
 
 export const sakugaSound = new SakugaSoundEngine();

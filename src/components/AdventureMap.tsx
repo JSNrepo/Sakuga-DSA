@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Check, ExternalLink, Lock } from 'lucide-react';
-import type { PatternStage, ProblemNode } from '../types';
+import { ArrowRight, Bookmark, BookOpen, Check, Clock, ExternalLink, Lock } from 'lucide-react';
+import type { ActiveTimerState, PatternStage, ProblemNode } from '../types';
 import {
   ALL_PROBLEMS,
   DIFFICULTY_STYLES,
@@ -8,17 +8,23 @@ import {
   WORLD_HEIGHT,
   WORLD_WIDTH,
 } from '../data/stages';
+import { STAGE_STUDY_GUIDES } from '../data/stageGuides';
 import { StageScenery } from './StageScenery';
 import { SakugaProgress } from './SakugaControls';
 import { sakugaSound } from '../utils/sakugaSound';
+import { formatTimerSeconds } from '../utils/notifications';
 
 interface AdventureMapProps {
   completedSet: Set<number>;
+  revisitSet: Set<number>;
+  learnedConceptSet: Set<string>;
+  activeTimer: ActiveTimerState | null;
   freeSkip: boolean;
   selectedProblemId: number | null;
   isPopupOpen: boolean;
   onSelectProblem: (problem: ProblemNode) => void;
   onToggleComplete: (problem: ProblemNode) => void;
+  onOpenStagePrimer: (stageId: number) => void;
   onActiveStageChange: (stageId: number) => void;
   panRequest: { stageId: number; nonce: number } | null;
 }
@@ -36,11 +42,15 @@ function clamp(v: number, min: number, max: number): number {
 
 export const AdventureMap: React.FC<AdventureMapProps> = ({
   completedSet,
+  revisitSet,
+  learnedConceptSet,
+  activeTimer,
   freeSkip,
   selectedProblemId,
   isPopupOpen,
   onSelectProblem,
   onToggleComplete,
+  onOpenStagePrimer,
   onActiveStageChange,
   panRequest,
 }) => {
@@ -186,7 +196,7 @@ export const AdventureMap: React.FC<AdventureMapProps> = ({
     return () => ro.disconnect();
   }, [clampCameraX]);
 
-  // Smooth glide when jumping to a stage via StageJumpBar or Next Stage
+  // Smooth glide when jumping to a stage via StageJumpBar or Revisit Queue
   useEffect(() => {
     if (!panRequest) return;
     const stage = PATTERN_STAGES.find((s) => s.id === panRequest.stageId);
@@ -426,11 +436,16 @@ export const AdventureMap: React.FC<AdventureMapProps> = ({
           </div>
         </div>
 
-        {/* All 12 Anime Stages with Parallax Landscapes & Sticky Top-Right Official Sakuga Progress Bar */}
+        {/* All 12 Anime Stages with Parallax Landscapes, Stage Prerequisites Button, & Sticky Sakuga Progress */}
         {PATTERN_STAGES.map((stage) => {
           const solvedInStage = stage.problems.filter((p) => completedSet.has(p.id)).length;
           const totalInStage = stage.problems.length;
           const ratio = totalInStage > 0 ? solvedInStage / totalInStage : 0;
+
+          const stageGuide = STAGE_STUDY_GUIDES[stage.id];
+          const totalPrereqs = stageGuide?.prerequisites.length ?? 0;
+          const learnedPrereqs =
+            stageGuide?.prerequisites.filter((c) => learnedConceptSet.has(c.id)).length ?? 0;
 
           // Far-plane parallax shift for this stage's anime background illustration
           const stageCenterScreenX = cameraX + (stage.startX + stage.width * 0.5) * fitScale;
@@ -443,12 +458,12 @@ export const AdventureMap: React.FC<AdventureMapProps> = ({
           const progressSlotWidth = 240;
           const rightMarginWorld = 32;
           const maxLocalX = stage.width - progressSlotWidth - rightMarginWorld;
-          const minLocalX = Math.min(maxLocalX, 496);
+          const minLocalX = Math.min(maxLocalX, 512);
           const desiredLocalX = viewRightWorldX - stage.startX - progressSlotWidth - rightMarginWorld;
           const stickyLocalX = clamp(desiredLocalX, minLocalX, maxLocalX);
 
           // Render the live official <sakuga-progress> whenever its sticky slot is inside the viewport
-          // and not covered by an open popup/celebration overlay
+          // and not covered by an open drawer/inspector overlay
           const barScreenLeft = cameraX + (stage.startX + stickyLocalX) * fitScale;
           const barScreenRight = barScreenLeft + progressSlotWidth * fitScale;
           const isBarOnScreen = barScreenRight > 24 && barScreenLeft < vw - 10;
@@ -467,9 +482,9 @@ export const AdventureMap: React.FC<AdventureMapProps> = ({
               {/* Cohesive Anime Stage Scenic Illustration with Far-Plane Parallax */}
               <StageScenery stage={stage} parallaxX={bgParallaxX} />
 
-              {/* Top-Left: Clean Sharp Stage Title Card */}
+              {/* Top-Left: Clean Sharp Stage Title Card + Beginner Prerequisites Button */}
               <div
-                className="absolute top-6 left-8 z-20 bg-white border-2 border-[#1D1A4A] rounded-none px-4 py-2.5 max-w-[440px] pointer-events-auto"
+                className="absolute top-6 left-8 z-20 bg-white border-2 border-[#1D1A4A] rounded-none px-4 py-2.5 max-w-[464px] pointer-events-auto"
                 style={{ boxShadow: `5px 5px 0 ${stage.theme.softShadow}` }}
               >
                 <div className="flex items-center gap-2.5">
@@ -486,10 +501,32 @@ export const AdventureMap: React.FC<AdventureMapProps> = ({
                     {stage.name}
                   </h2>
                 </div>
-                <div className="mt-1 flex items-center gap-2 text-xs font-bold text-[#6C6799]">
-                  <span className="text-[#1D1A4A]">{stage.realmTitle}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Easy to Hard</span>
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#6C6799]">
+                    <span className="text-[#1D1A4A]">{stage.realmTitle}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Easy to Hard</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onOpenStagePrimer(stage.id)}
+                    className="sakuga-btn px-2.5 py-1 bg-[#F7F7FF] hover:bg-[#EEF0FF] text-[#1D1A4A] text-[11px] font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                    style={{ boxShadow: `2px 2px 0 ${stage.theme.softShadow}` }}
+                    title={`Learn beginner prerequisites & story for Stage ${stage.code}`}
+                  >
+                    <BookOpen
+                      className="w-3.5 h-3.5 shrink-0"
+                      style={{ color: stage.theme.primary }}
+                      strokeWidth={2.5}
+                    />
+                    <span>Prerequisites</span>
+                    {totalPrereqs > 0 && (
+                      <span className="font-mono-num text-[#6C6799]">
+                        {learnedPrereqs}/{totalPrereqs}
+                      </span>
+                    )}
+                  </button>
                 </div>
               </div>
 
@@ -597,12 +634,13 @@ export const AdventureMap: React.FC<AdventureMapProps> = ({
         {ALL_PROBLEMS.map((node) => {
           const stage = PATTERN_STAGES[node.stageId - 1];
           const isCompleted = completedSet.has(node.id);
+          const isRevisit = revisitSet.has(node.id);
+          const isTimed = activeTimer?.problemId === node.id;
           const unlocked = isNodeUnlocked(node, stage);
           const isSelected = selectedProblemId === node.id;
           const diffStyle = DIFFICULTY_STYLES[node.difficulty];
 
           // Subtle foreground parallax float relative to viewport center
-          // (kept within ±18px so the midground trail stays cleanly anchored behind every 212px card)
           const nodeScreenX = cameraX + node.worldX * fitScale;
           const nodeOffsetRatio = (nodeScreenX - vw * 0.5) / Math.max(1, vw);
           const nodeParallaxX = clamp(-nodeOffsetRatio * 24, -18, 18);
@@ -631,7 +669,7 @@ export const AdventureMap: React.FC<AdventureMapProps> = ({
                     : `5px 5px 0 ${stage.theme.softShadow}`,
                 }}
               >
-                {/* Node Body Trigger -> Opens Top-Layer Inspector */}
+                {/* Node Body Trigger -> Opens Top-Layer Problem Study Inspector */}
                 <button
                   type="button"
                   onClick={() => onSelectProblem(node)}
@@ -639,7 +677,7 @@ export const AdventureMap: React.FC<AdventureMapProps> = ({
                 >
                   {/* Sharp Solid Colored Header Strip */}
                   <div
-                    className="px-3 py-1.5 border-b-2 border-[#1D1A4A] flex items-center justify-between gap-2"
+                    className="px-3 py-1.5 border-b-2 border-[#1D1A4A] flex items-center justify-between gap-1.5"
                     style={{
                       backgroundColor: isCompleted
                         ? stage.theme.primary
@@ -649,11 +687,36 @@ export const AdventureMap: React.FC<AdventureMapProps> = ({
                       color: isCompleted ? stage.theme.onPrimary : '#1D1A4A',
                     }}
                   >
-                    <span className="font-mono-num text-xs font-extrabold">
-                      LC {node.lcNumber}
-                    </span>
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className="font-mono-num text-xs font-extrabold whitespace-nowrap">
+                        LC {node.lcNumber}
+                      </span>
+                      {isTimed && activeTimer && (
+                        <span
+                          className="font-mono-num text-[10px] font-extrabold px-1 py-0.5 bg-[#FF4F9A] text-white border border-[#1D1A4A] leading-none inline-flex items-center gap-0.5 whitespace-nowrap"
+                          title="Active think timer"
+                        >
+                          <Clock className="w-2.5 h-2.5" strokeWidth={2.75} />
+                          <span>
+                            {activeTimer.status === 'expired'
+                              ? '00:00'
+                              : formatTimerSeconds(activeTimer.remainingSec)}
+                          </span>
+                        </span>
+                      )}
+                      {isRevisit && !isTimed && (
+                        <Bookmark
+                          className={`w-3.5 h-3.5 shrink-0 fill-current ${
+                            isCompleted ? 'text-white' : 'text-[#FF4F9A]'
+                          }`}
+                          strokeWidth={2.5}
+                          aria-label="Marked for revisit"
+                        />
+                      )}
+                    </div>
+
                     <span
-                      className="text-[11px] font-extrabold px-1.5 py-0.5 border border-[#1D1A4A] rounded-none leading-none"
+                      className="text-[11px] font-extrabold px-1.5 py-0.5 border border-[#1D1A4A] rounded-none leading-none shrink-0"
                       style={{
                         backgroundColor: diffStyle.bg,
                         color: diffStyle.text,

@@ -32,6 +32,59 @@ export interface ProblemNode {
   worldY: number;
 }
 
+export interface StagePrerequisite {
+  id: string;
+  title: string;
+  analogy: string;
+  explanation: string;
+}
+
+export interface PatternTrigger {
+  cue: string;
+  action: string;
+}
+
+export interface StageStudyGuide {
+  stageId: number;
+  chapterTitle: string;
+  storyPrologue: string;
+  speedUpgrade: string;
+  prerequisites: StagePrerequisite[];
+  triggers: PatternTrigger[];
+}
+
+export interface ProblemApproach {
+  name: string;
+  timeComplexity: string;
+  spaceComplexity: string;
+  summary: string;
+  isOptimal?: boolean;
+}
+
+export interface ProblemStory {
+  episodeTitle: string;
+  setup: string;
+  victoryBeat: string;
+}
+
+export interface ProblemStudyGuide {
+  problemId: number;
+  story: ProblemStory;
+  approaches: ProblemApproach[];
+  hint: string;
+  pitfalls: string[];
+}
+
+export type TimerStatus = 'running' | 'paused' | 'expired';
+
+export interface ActiveTimerState {
+  problemId: number;
+  durationSec: number;
+  remainingSec: number;
+  endsAt: number | null;
+  status: TimerStatus;
+}
+
 export interface StageTheme {
   /** Solid bright high-contrast sky/background color */
   skyBg: string;
@@ -77,6 +130,9 @@ export interface PatternStage {
 
 export interface TrailStorageState {
   completedIds: number[];
+  revisitIds?: number[];
+  learnedConceptIds?: string[];
+  activeTimer?: ActiveTimerState | null;
   freeSkip: boolean;
   lastStageId: number;
   soundEnabled?: boolean;

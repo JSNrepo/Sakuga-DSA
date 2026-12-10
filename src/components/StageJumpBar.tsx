@@ -63,7 +63,7 @@ export const StageJumpBar: React.FC<StageJumpBarProps> = ({
       <div className="sakuga-tooltip-slot shrink-0 pl-2 pr-3 border-r-2 border-[#E4E3F8]">
         <SakugaTooltip
           label="Map Controls"
-          text="Drag or scroll left and right to explore all 12 stages. Click any node for companies and LeetCode link."
+          text="Drag or scroll across all 12 chapters. Open Prerequisites on any stage first, then click any problem for its story, approaches, hint, and 20m/30m timer."
         />
       </div>
 
