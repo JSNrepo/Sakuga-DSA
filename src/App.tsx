@@ -268,7 +268,7 @@ export default function App() {
 
   const handleStartTimer = useCallback(
     (problem: ProblemNode) => {
-      const durationSec = getDefaultTimerSeconds(problem.difficulty);
+      const durationSec = getDefaultTimerSeconds(problem.difficulty, problem.isWarmup);
       notifiedExpiryKeyRef.current = null;
       sakugaSound.playTimerStart();
       setActiveTimer({
@@ -316,7 +316,7 @@ export default function App() {
   }, []);
 
   const handleResetTimer = useCallback((problem: ProblemNode) => {
-    const durationSec = getDefaultTimerSeconds(problem.difficulty);
+    const durationSec = getDefaultTimerSeconds(problem.difficulty, problem.isWarmup);
     notifiedExpiryKeyRef.current = null;
     sakugaSound.playTimerStart();
     setActiveTimer({
@@ -481,7 +481,7 @@ export default function App() {
     (enabled: boolean) => {
       sakugaSound.playToggle(enabled);
       setFreeSkip(enabled);
-      showToast(enabled ? 'Free-Skip: All 50 Open' : 'Sequential Path Restored');
+      showToast(enabled ? 'Free-Skip: All Nodes Open' : 'Sequential Path Restored');
     },
     [showToast]
   );
@@ -590,6 +590,7 @@ export default function App() {
       <NodeInspector
         problem={selectedProblem}
         stage={selectedStage}
+        completedSet={completedSet}
         isCompleted={selectedProblem ? completedSet.has(selectedProblem.id) : false}
         isRevisit={selectedProblem ? revisitSet.has(selectedProblem.id) : false}
         isUnlocked={selectedUnlocked}

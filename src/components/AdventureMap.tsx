@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Bookmark, BookOpen, Check, Clock, ExternalLink, Lock } from 'lucide-react';
+import { ArrowRight, Bookmark, BookOpen, Check, Clock, ExternalLink, Lock, Zap } from 'lucide-react';
 import type { ActiveTimerState, PatternStage, ProblemNode } from '../types';
 import {
   ALL_PROBLEMS,
@@ -505,7 +505,7 @@ export const AdventureMap: React.FC<AdventureMapProps> = ({
                   <div className="flex items-center gap-2 text-xs font-bold text-[#6C6799]">
                     <span className="text-[#1D1A4A]">{stage.realmTitle}</span>
                     <span aria-hidden="true">·</span>
-                    <span>Easy to Hard</span>
+                    <span>Warm-Ups → Main</span>
                   </div>
 
                   <button
@@ -658,7 +658,9 @@ export const AdventureMap: React.FC<AdventureMapProps> = ({
               className="absolute z-20"
             >
               <div
-                className={`sakuga-node w-[212px] border-2 border-[#1D1A4A] rounded-none overflow-visible ${
+                className={`sakuga-node ${
+                  node.isWarmup ? 'w-[196px]' : 'w-[212px]'
+                } border-2 border-[#1D1A4A] rounded-none overflow-visible ${
                   unlocked ? 'bg-white' : 'bg-[#F1F1FA]'
                 }`}
                 style={{
@@ -666,6 +668,8 @@ export const AdventureMap: React.FC<AdventureMapProps> = ({
                     ? `7px 7px 0 #FF4F9A`
                     : isCompleted
                     ? `5px 5px 0 ${stage.theme.primary}`
+                    : node.isWarmup
+                    ? `4px 4px 0 #86EFAC`
                     : `5px 5px 0 ${stage.theme.softShadow}`,
                 }}
               >
@@ -682,7 +686,9 @@ export const AdventureMap: React.FC<AdventureMapProps> = ({
                       backgroundColor: isCompleted
                         ? stage.theme.primary
                         : unlocked
-                        ? stage.theme.skyBg
+                        ? node.isWarmup
+                          ? '#DCFCE7'
+                          : stage.theme.skyBg
                         : '#E2E4F5',
                       color: isCompleted ? stage.theme.onPrimary : '#1D1A4A',
                     }}
@@ -715,15 +721,22 @@ export const AdventureMap: React.FC<AdventureMapProps> = ({
                       )}
                     </div>
 
-                    <span
-                      className="text-[11px] font-extrabold px-1.5 py-0.5 border border-[#1D1A4A] rounded-none leading-none shrink-0"
-                      style={{
-                        backgroundColor: diffStyle.bg,
-                        color: diffStyle.text,
-                      }}
-                    >
-                      {diffStyle.label}
-                    </span>
+                    {node.isWarmup ? (
+                      <span className="text-[10px] font-extrabold px-1.5 py-0.5 bg-white text-[#14532D] border border-[#1D1A4A] rounded-none leading-none inline-flex items-center gap-0.5 shrink-0 whitespace-nowrap">
+                        <Zap className="w-2.5 h-2.5 fill-[#22C55E] text-[#14532D]" strokeWidth={2.5} />
+                        <span>Warm-Up</span>
+                      </span>
+                    ) : (
+                      <span
+                        className="text-[11px] font-extrabold px-1.5 py-0.5 border border-[#1D1A4A] rounded-none leading-none shrink-0"
+                        style={{
+                          backgroundColor: diffStyle.bg,
+                          color: diffStyle.text,
+                        }}
+                      >
+                        {diffStyle.label}
+                      </span>
+                    )}
                   </div>
 
                   {/* Problem Title */}

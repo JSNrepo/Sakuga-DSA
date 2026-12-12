@@ -3,6 +3,7 @@ import type { Difficulty, PatternStage, ProblemNode, StageTheme } from '../types
 export const WORLD_HEIGHT = 720;
 export const WORLD_PADDING_LEFT = 110;
 export const WORLD_PADDING_RIGHT = 160;
+export const WARMUP_STEP_X = 228;
 export const NODE_STEP_X = 250;
 export const STAGE_SIDE_PAD = 210;
 
@@ -16,6 +17,8 @@ interface RawProblem {
   practiceLevel: 'L1' | 'L2' | 'L3' | 'L4';
   companies: string[];
   isPremium?: boolean;
+  isWarmup?: boolean;
+  preparesForLc?: number[];
 }
 
 interface RawStage {
@@ -52,8 +55,44 @@ const RAW_STAGES: RawStage[] = [
       backdropImage: './src/assets/images/stage_arrays_shrine_1796662056751.jpg',
       scenery: 'arrays-torii',
     },
-    yPattern: [515, 385, 535, 380, 505],
+    yPattern: [525, 420, 520, 405, 525, 390, 525, 400],
     problems: [
+      {
+        id: 101,
+        lcNumber: 217,
+        title: 'Contains Duplicate',
+        shortTitle: 'Contains Duplicate',
+        url: 'https://leetcode.com/problems/contains-duplicate/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Amazon', 'Apple', 'Microsoft'],
+        isWarmup: true,
+        preparesForLc: [1, 128],
+      },
+      {
+        id: 102,
+        lcNumber: 242,
+        title: 'Valid Anagram',
+        shortTitle: 'Valid Anagram',
+        url: 'https://leetcode.com/problems/valid-anagram/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Amazon', 'Bloomberg', 'Google'],
+        isWarmup: true,
+        preparesForLc: [49],
+      },
+      {
+        id: 103,
+        lcNumber: 1480,
+        title: 'Running Sum of 1d Array',
+        shortTitle: 'Running Sum 1D',
+        url: 'https://leetcode.com/problems/running-sum-of-1d-array/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Google', 'Amazon', 'Meta'],
+        isWarmup: true,
+        preparesForLc: [238, 560],
+      },
       {
         id: 1,
         lcNumber: 1,
@@ -128,8 +167,32 @@ const RAW_STAGES: RawStage[] = [
       backdropImage: './src/assets/images/stage_pointers_bridges_1796662056830.jpg',
       scenery: 'pointers-bridges',
     },
-    yPattern: [500, 390, 520],
+    yPattern: [520, 415, 515, 390, 520],
     problems: [
+      {
+        id: 104,
+        lcNumber: 125,
+        title: 'Valid Palindrome',
+        shortTitle: 'Valid Palindrome',
+        url: 'https://leetcode.com/problems/valid-palindrome/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Meta', 'Microsoft', 'Amazon'],
+        isWarmup: true,
+        preparesForLc: [680],
+      },
+      {
+        id: 105,
+        lcNumber: 283,
+        title: 'Move Zeroes',
+        shortTitle: 'Move Zeroes',
+        url: 'https://leetcode.com/problems/move-zeroes/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Meta', 'Apple', 'Bloomberg'],
+        isWarmup: true,
+        preparesForLc: [15, 42],
+      },
       {
         id: 6,
         lcNumber: 680,
@@ -184,8 +247,32 @@ const RAW_STAGES: RawStage[] = [
       backdropImage: './src/assets/images/stage_window_express_1796662057641.jpg',
       scenery: 'window-shinkansen',
     },
-    yPattern: [505, 385, 525, 395],
+    yPattern: [520, 415, 515, 390, 525, 395],
     problems: [
+      {
+        id: 106,
+        lcNumber: 643,
+        title: 'Maximum Average Subarray I',
+        shortTitle: 'Max Avg Subarray I',
+        url: 'https://leetcode.com/problems/maximum-average-subarray-i/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Google', 'Meta', 'Amazon'],
+        isWarmup: true,
+        preparesForLc: [3, 424],
+      },
+      {
+        id: 107,
+        lcNumber: 219,
+        title: 'Contains Duplicate II',
+        shortTitle: 'Contains Dup II',
+        url: 'https://leetcode.com/problems/contains-duplicate-ii/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Amazon', 'Meta', 'Google'],
+        isWarmup: true,
+        preparesForLc: [3, 76],
+      },
       {
         id: 9,
         lcNumber: 121,
@@ -250,8 +337,32 @@ const RAW_STAGES: RawStage[] = [
       backdropImage: './src/assets/images/stage_stacks_pagoda_1796662059301.jpg',
       scenery: 'stack-pagoda',
     },
-    yPattern: [530, 445, 385, 505],
+    yPattern: [525, 420, 525, 435, 385, 505],
     problems: [
+      {
+        id: 108,
+        lcNumber: 682,
+        title: 'Baseball Game',
+        shortTitle: 'Baseball Game',
+        url: 'https://leetcode.com/problems/baseball-game/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Amazon', 'Google'],
+        isWarmup: true,
+        preparesForLc: [20, 1249],
+      },
+      {
+        id: 109,
+        lcNumber: 496,
+        title: 'Next Greater Element I',
+        shortTitle: 'Next Greater I',
+        url: 'https://leetcode.com/problems/next-greater-element-i/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Amazon', 'Bloomberg', 'Google'],
+        isWarmup: true,
+        preparesForLc: [739, 84],
+      },
       {
         id: 13,
         lcNumber: 20,
@@ -316,8 +427,44 @@ const RAW_STAGES: RawStage[] = [
       backdropImage: './src/assets/images/stage_bsearch_dojo_1796662057866.jpg',
       scenery: 'bsearch-dojo',
     },
-    yPattern: [495, 385, 520, 395],
+    yPattern: [520, 415, 515, 390, 520, 395, 510],
     problems: [
+      {
+        id: 110,
+        lcNumber: 704,
+        title: 'Binary Search',
+        shortTitle: 'Binary Search',
+        url: 'https://leetcode.com/problems/binary-search/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Google', 'Amazon', 'Microsoft'],
+        isWarmup: true,
+        preparesForLc: [34, 33],
+      },
+      {
+        id: 111,
+        lcNumber: 35,
+        title: 'Search Insert Position',
+        shortTitle: 'Search Insert Pos',
+        url: 'https://leetcode.com/problems/search-insert-position/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Amazon', 'Apple', 'Google'],
+        isWarmup: true,
+        preparesForLc: [34],
+      },
+      {
+        id: 112,
+        lcNumber: 278,
+        title: 'First Bad Version',
+        shortTitle: 'First Bad Version',
+        url: 'https://leetcode.com/problems/first-bad-version/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Meta', 'Google', 'Amazon'],
+        isWarmup: true,
+        preparesForLc: [875],
+      },
       {
         id: 17,
         lcNumber: 34,
@@ -382,8 +529,32 @@ const RAW_STAGES: RawStage[] = [
       backdropImage: './src/assets/images/stage_linked_clockwork_1796662059643.jpg',
       scenery: 'linked-clockwork',
     },
-    yPattern: [505, 390, 525, 395],
+    yPattern: [520, 415, 515, 390, 525, 395],
     problems: [
+      {
+        id: 113,
+        lcNumber: 876,
+        title: 'Middle of the Linked List',
+        shortTitle: 'Middle Linked List',
+        url: 'https://leetcode.com/problems/middle-of-the-linked-list/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Amazon', 'Google', 'Adobe'],
+        isWarmup: true,
+        preparesForLc: [206],
+      },
+      {
+        id: 114,
+        lcNumber: 21,
+        title: 'Merge Two Sorted Lists',
+        shortTitle: 'Merge Two Lists',
+        url: 'https://leetcode.com/problems/merge-two-sorted-lists/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Amazon', 'Microsoft', 'Apple'],
+        isWarmup: true,
+        preparesForLc: [206, 146],
+      },
       {
         id: 21,
         lcNumber: 206,
@@ -448,8 +619,44 @@ const RAW_STAGES: RawStage[] = [
       backdropImage: './src/assets/images/stage_trees_bonsai_1796663311619.jpg',
       scenery: 'trees-bonsai',
     },
-    yPattern: [515, 390, 525, 385, 515, 390],
+    yPattern: [525, 420, 520, 395, 520, 390, 525, 390, 515],
     problems: [
+      {
+        id: 115,
+        lcNumber: 104,
+        title: 'Maximum Depth of Binary Tree',
+        shortTitle: 'Max Depth of BT',
+        url: 'https://leetcode.com/problems/maximum-depth-of-binary-tree/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Amazon', 'Google', 'LinkedIn'],
+        isWarmup: true,
+        preparesForLc: [543],
+      },
+      {
+        id: 116,
+        lcNumber: 226,
+        title: 'Invert Binary Tree',
+        shortTitle: 'Invert Binary Tree',
+        url: 'https://leetcode.com/problems/invert-binary-tree/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Google', 'Amazon', 'Apple'],
+        isWarmup: true,
+        preparesForLc: [236, 297],
+      },
+      {
+        id: 117,
+        lcNumber: 700,
+        title: 'Search in a Binary Search Tree',
+        shortTitle: 'Search in BST',
+        url: 'https://leetcode.com/problems/search-in-a-binary-search-tree/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Microsoft', 'Amazon', 'Google'],
+        isWarmup: true,
+        preparesForLc: [98],
+      },
       {
         id: 26,
         lcNumber: 543,
@@ -534,8 +741,32 @@ const RAW_STAGES: RawStage[] = [
       backdropImage: './src/assets/images/stage_heaps_summit_1796663309335.jpg',
       scenery: 'heaps-summit',
     },
-    yPattern: [525, 420, 380],
+    yPattern: [525, 420, 520, 415, 380],
     problems: [
+      {
+        id: 118,
+        lcNumber: 1046,
+        title: 'Last Stone Weight',
+        shortTitle: 'Last Stone Weight',
+        url: 'https://leetcode.com/problems/last-stone-weight/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Amazon', 'Nvidia', 'Microsoft'],
+        isWarmup: true,
+        preparesForLc: [347, 295],
+      },
+      {
+        id: 119,
+        lcNumber: 703,
+        title: 'Kth Largest Element in a Stream',
+        shortTitle: 'Kth Largest Stream',
+        url: 'https://leetcode.com/problems/kth-largest-element-in-a-stream/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Amazon', 'Google', 'Meta'],
+        isWarmup: true,
+        preparesForLc: [347, 295],
+      },
       {
         id: 31,
         lcNumber: 347,
@@ -590,8 +821,32 @@ const RAW_STAGES: RawStage[] = [
       backdropImage: './src/assets/images/stage_backtrack_origami_1796663310200.jpg',
       scenery: 'backtrack-origami',
     },
-    yPattern: [495, 385, 520],
+    yPattern: [520, 415, 515, 390, 520],
     problems: [
+      {
+        id: 120,
+        lcNumber: 509,
+        title: 'Fibonacci Number',
+        shortTitle: 'Fibonacci Number',
+        url: 'https://leetcode.com/problems/fibonacci-number/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Amazon', 'Apple', 'Microsoft'],
+        isWarmup: true,
+        preparesForLc: [78, 39],
+      },
+      {
+        id: 121,
+        lcNumber: 1863,
+        title: 'Sum of All Subset XOR Totals',
+        shortTitle: 'Subset XOR Totals',
+        url: 'https://leetcode.com/problems/sum-of-all-subset-xor-totals/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Google', 'Amazon'],
+        isWarmup: true,
+        preparesForLc: [78, 39],
+      },
       {
         id: 34,
         lcNumber: 78,
@@ -646,8 +901,44 @@ const RAW_STAGES: RawStage[] = [
       backdropImage: './src/assets/images/stage_graphs_archipelago_1796663311820.jpg',
       scenery: 'graphs-archipelago',
     },
-    yPattern: [515, 385, 525, 390, 505],
+    yPattern: [525, 420, 520, 395, 520, 390, 520, 400],
     problems: [
+      {
+        id: 122,
+        lcNumber: 733,
+        title: 'Flood Fill',
+        shortTitle: 'Flood Fill',
+        url: 'https://leetcode.com/problems/flood-fill/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Amazon', 'Microsoft', 'Google'],
+        isWarmup: true,
+        preparesForLc: [200, 994],
+      },
+      {
+        id: 123,
+        lcNumber: 1971,
+        title: 'Find if Path Exists in Graph',
+        shortTitle: 'Path Exists Graph',
+        url: 'https://leetcode.com/problems/find-if-path-exists-in-graph/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Google', 'Amazon', 'Microsoft'],
+        isWarmup: true,
+        preparesForLc: [210, 323],
+      },
+      {
+        id: 124,
+        lcNumber: 997,
+        title: 'Find the Town Judge',
+        shortTitle: 'Find Town Judge',
+        url: 'https://leetcode.com/problems/find-the-town-judge/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Amazon', 'Apple'],
+        isWarmup: true,
+        preparesForLc: [210],
+      },
       {
         id: 37,
         lcNumber: 200,
@@ -723,8 +1014,44 @@ const RAW_STAGES: RawStage[] = [
       backdropImage: './src/assets/images/stage_intervals_sundial_1796663312117.jpg',
       scenery: 'intervals-sundial',
     },
-    yPattern: [505, 385, 515],
+    yPattern: [525, 420, 520, 395, 520, 395],
     problems: [
+      {
+        id: 125,
+        lcNumber: 228,
+        title: 'Summary Ranges',
+        shortTitle: 'Summary Ranges',
+        url: 'https://leetcode.com/problems/summary-ranges/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Google', 'Amazon', 'Meta'],
+        isWarmup: true,
+        preparesForLc: [56],
+      },
+      {
+        id: 126,
+        lcNumber: 455,
+        title: 'Assign Cookies',
+        shortTitle: 'Assign Cookies',
+        url: 'https://leetcode.com/problems/assign-cookies/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Amazon', 'Google'],
+        isWarmup: true,
+        preparesForLc: [253, 55],
+      },
+      {
+        id: 127,
+        lcNumber: 860,
+        title: 'Lemonade Change',
+        shortTitle: 'Lemonade Change',
+        url: 'https://leetcode.com/problems/lemonade-change/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Amazon', 'Apple'],
+        isWarmup: true,
+        preparesForLc: [55],
+      },
       {
         id: 42,
         lcNumber: 56,
@@ -780,8 +1107,44 @@ const RAW_STAGES: RawStage[] = [
       backdropImage: './src/assets/images/stage_dp_celestial_1796663312897.jpg',
       scenery: 'dp-celestial',
     },
-    yPattern: [535, 475, 415, 495, 410, 375],
+    yPattern: [535, 435, 525, 445, 515, 425, 510, 415, 375],
     problems: [
+      {
+        id: 128,
+        lcNumber: 70,
+        title: 'Climbing Stairs',
+        shortTitle: 'Climbing Stairs',
+        url: 'https://leetcode.com/problems/climbing-stairs/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Amazon', 'Google', 'Apple', 'Microsoft'],
+        isWarmup: true,
+        preparesForLc: [198, 322],
+      },
+      {
+        id: 129,
+        lcNumber: 746,
+        title: 'Min Cost Climbing Stairs',
+        shortTitle: 'Min Cost Stairs',
+        url: 'https://leetcode.com/problems/min-cost-climbing-stairs/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Amazon', 'Bloomberg', 'Google'],
+        isWarmup: true,
+        preparesForLc: [198, 322],
+      },
+      {
+        id: 130,
+        lcNumber: 118,
+        title: "Pascal's Triangle",
+        shortTitle: "Pascal's Triangle",
+        url: 'https://leetcode.com/problems/pascals-triangle/',
+        difficulty: 'Easy',
+        practiceLevel: 'L1',
+        companies: ['Amazon', 'Microsoft', 'Apple'],
+        isWarmup: true,
+        preparesForLc: [416, 72],
+      },
       {
         id: 45,
         lcNumber: 53,
@@ -852,13 +1215,23 @@ function buildStages(): { stages: PatternStage[]; totalWidth: number; allProblem
   const allProblems: ProblemNode[] = [];
 
   for (const raw of RAW_STAGES) {
-    const count = raw.problems.length;
-    const width = STAGE_SIDE_PAD * 2 + Math.max(0, count - 1) * NODE_STEP_X;
     const startX = cursorX;
+    let nodeCursorX = startX + STAGE_SIDE_PAD;
 
     const problems: ProblemNode[] = raw.problems.map((p, idx) => {
-      const worldX = startX + STAGE_SIDE_PAD + idx * NODE_STEP_X;
-      const worldY = raw.yPattern[idx] ?? 420;
+      if (idx > 0) {
+        const prev = raw.problems[idx - 1];
+        // Brisk spacing between warm-ups, crisp stepping gap into the main trials
+        if (prev.isWarmup && p.isWarmup) {
+          nodeCursorX += WARMUP_STEP_X;
+        } else if (prev.isWarmup && !p.isWarmup) {
+          nodeCursorX += NODE_STEP_X + 18;
+        } else {
+          nodeCursorX += NODE_STEP_X;
+        }
+      }
+      const worldX = nodeCursorX;
+      const worldY = raw.yPattern[idx] ?? 440;
       const node: ProblemNode = {
         ...p,
         stageId: raw.id,
@@ -869,6 +1242,11 @@ function buildStages(): { stages: PatternStage[]; totalWidth: number; allProblem
       allProblems.push(node);
       return node;
     });
+
+    const width =
+      problems.length > 0
+        ? problems[problems.length - 1].worldX - startX + STAGE_SIDE_PAD
+        : STAGE_SIDE_PAD * 2;
 
     stages.push({
       id: raw.id,

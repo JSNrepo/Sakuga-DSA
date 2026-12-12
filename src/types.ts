@@ -24,6 +24,10 @@ export interface ProblemNode {
   practiceLevel: 'L1' | 'L2' | 'L3' | 'L4';
   companies: string[];
   isPremium?: boolean;
+  /** True for fast, very-easy warm-up mini-levels placed before a stage's main problems */
+  isWarmup?: boolean;
+  /** LeetCode numbers of main problems in this stage that this warm-up directly prepares you for */
+  preparesForLc?: number[];
   stageId: number;
   indexInStage: number;
   /** World X coordinate inside the continuous horizontal canvas */

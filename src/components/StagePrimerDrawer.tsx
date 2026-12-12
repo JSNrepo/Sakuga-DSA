@@ -196,7 +196,7 @@ export const StagePrimerDrawer: React.FC<StagePrimerDrawerProps> = ({
           <span className="text-xs font-bold text-[#6C6799] truncate">
             {returnProblem
               ? `Return to LC #${returnProblem.lcNumber}`
-              : `First up: LC #${targetProblem.lcNumber} ${targetProblem.shortTitle}`}
+              : `Warm-Up 1: LC #${targetProblem.lcNumber} ${targetProblem.shortTitle}`}
           </span>
           <button
             type="button"
@@ -208,7 +208,7 @@ export const StagePrimerDrawer: React.FC<StagePrimerDrawerProps> = ({
               boxShadow: `3px 3px 0 ${stage.theme.softShadow}`,
             }}
           >
-            <span>{returnProblem ? 'Back to Problem' : 'Start First Problem'}</span>
+            <span>{returnProblem ? 'Back to Problem' : 'Start Warm-Up'}</span>
             <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.75} />
           </button>
         </div>

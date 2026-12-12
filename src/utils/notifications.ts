@@ -2,8 +2,9 @@ import type { Difficulty, ProblemNode } from '../types';
 
 export type BrowserNotificationState = 'granted' | 'denied' | 'default' | 'unsupported';
 
-/** Default think timer: 30 minutes for Hard, 20 minutes for Easy & Medium */
-export function getDefaultTimerSeconds(difficulty: Difficulty): number {
+/** Default think timer: 10m for Warm-Up mini-levels, 30m for Hard, 20m for Easy & Medium */
+export function getDefaultTimerSeconds(difficulty: Difficulty, isWarmup?: boolean): number {
+  if (isWarmup) return 10 * 60;
   return difficulty === 'Hard' ? 30 * 60 : 20 * 60;
 }
 

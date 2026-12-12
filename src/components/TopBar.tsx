@@ -40,11 +40,11 @@ export const TopBar: React.FC<TopBarProps> = ({
       {/* Left: Crisp Single-Line Display Brand Wordmark */}
       <div className="flex items-center gap-3 min-w-0 shrink-0">
         <div
-          className="w-9 h-9 bg-[#7B78F8] border-2 border-[#1D1A4A] rounded-none flex items-center justify-center shrink-0"
+          className="w-10 h-9 bg-[#7B78F8] border-2 border-[#1D1A4A] rounded-none flex items-center justify-center shrink-0"
           style={{ boxShadow: '3px 3px 0 #B8B3FF' }}
           aria-hidden="true"
         >
-          <span className="font-display italic text-white text-sm leading-none pr-0.5">50</span>
+          <span className="font-display italic text-white text-xs leading-none pr-0.5">DSA</span>
         </div>
         <h1 className="font-display italic text-lg sm:text-xl md:text-2xl text-[#1D1A4A] tracking-tight whitespace-nowrap pr-1">
           Sakuga DSA Trail

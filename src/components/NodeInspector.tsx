@@ -19,6 +19,7 @@ import {
   RotateCcw,
   Sparkles,
   X,
+  Zap,
 } from 'lucide-react';
 import type { ActiveTimerState, PatternStage, ProblemNode } from '../types';
 import { DIFFICULTY_STYLES, PROBLEM_BY_ID } from '../data/stages';
@@ -34,6 +35,7 @@ import {
 interface NodeInspectorProps {
   problem: ProblemNode | null;
   stage: PatternStage | null;
+  completedSet: Set<number>;
   isCompleted: boolean;
   isRevisit: boolean;
   isUnlocked: boolean;
@@ -58,6 +60,7 @@ interface NodeInspectorProps {
 export const NodeInspector: React.FC<NodeInspectorProps> = ({
   problem,
   stage,
+  completedSet,
   isCompleted,
   isRevisit,
   isUnlocked,
@@ -100,8 +103,14 @@ export const NodeInspector: React.FC<NodeInspectorProps> = ({
 
   const diffStyle = DIFFICULTY_STYLES[problem.difficulty];
   const guide = PROBLEM_STUDY_GUIDES[problem.id];
-  const defaultDurationSec = getDefaultTimerSeconds(problem.difficulty);
+  const defaultDurationSec = getDefaultTimerSeconds(problem.difficulty, problem.isWarmup);
   const defaultMinutes = Math.round(defaultDurationSec / 60);
+
+  const stageWarmups = stage.problems.filter((p) => p.isWarmup);
+  const preparedMainProblems = problem.preparesForLc
+    ? stage.problems.filter((p) => !p.isWarmup && problem.preparesForLc?.includes(p.lcNumber))
+    : [];
+  const clearedWarmupsCount = stageWarmups.filter((w) => completedSet.has(w.id)).length;
 
   const isThisProblemTimer = activeTimer?.problemId === problem.id;
   const otherTimerProblem =
@@ -195,6 +204,15 @@ export const NodeInspector: React.FC<NodeInspectorProps> = ({
             >
               {diffStyle.label}
             </span>
+            {problem.isWarmup && (
+              <>
+                <span aria-hidden="true" className="text-[#8580B0]">·</span>
+                <span className="inline-flex items-center gap-1 text-[#15803D]">
+                  <Zap className="w-3 h-3 fill-[#22C55E] text-[#14532D]" strokeWidth={2.5} />
+                  <span>Warm-Up Mini-Level</span>
+                </span>
+              </>
+            )}
             {problem.isPremium && (
               <>
                 <span aria-hidden="true" className="text-[#8580B0]">·</span>
@@ -240,6 +258,62 @@ export const NodeInspector: React.FC<NodeInspectorProps> = ({
                 <span>{guide.story.victoryBeat}</span>
               </div>
             )}
+
+            {/* Direct Bridge Between Easy Warm-Ups and Main Chapter Problems */}
+            {problem.isWarmup && preparedMainProblems.length > 0 && (
+              <div className="mt-3 pt-2.5 border-t border-[#DCD9FA]">
+                <div className="text-[11px] font-extrabold text-[#6C6799]">
+                  Builds muscle memory directly for:
+                </div>
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {preparedMainProblems.map((target) => (
+                    <button
+                      key={target.id}
+                      type="button"
+                      onClick={() => onInspectProblem(target)}
+                      className="sakuga-btn px-2 py-1 bg-white text-[#1D1A4A] text-[11px] font-extrabold inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+                    >
+                      <span className="font-mono-num text-[#5B5AF7]">LC #{target.lcNumber}</span>
+                      <span>{target.shortTitle}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {!problem.isWarmup && stageWarmups.length > 0 && (
+              <div className="mt-3 pt-2.5 border-t border-[#DCD9FA]">
+                <div className="flex items-center justify-between gap-2 text-[11px] font-extrabold text-[#6C6799]">
+                  <span>Chapter Warm-Ups ({clearedWarmupsCount}/{stageWarmups.length} cleared)</span>
+                  <span className="text-[#15803D]">Quick wins first</span>
+                </div>
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {stageWarmups.map((w) => {
+                    const done = completedSet.has(w.id);
+                    return (
+                      <button
+                        key={w.id}
+                        type="button"
+                        onClick={() => onInspectProblem(w)}
+                        className="sakuga-btn px-2 py-1 text-[11px] font-extrabold inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+                        style={{
+                          backgroundColor: done ? '#DCFCE7' : '#FFFFFF',
+                          color: '#1D1A4A',
+                        }}
+                      >
+                        {done ? (
+                          <Check className="w-3 h-3 text-[#15803D]" strokeWidth={3} />
+                        ) : (
+                          <Zap className="w-3 h-3 text-[#15803D]" strokeWidth={2.5} />
+                        )}
+                        <span className="font-mono-num">LC #{w.lcNumber}</span>
+                        <span>{w.shortTitle}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </section>
         )}
 
@@ -256,7 +330,12 @@ export const NodeInspector: React.FC<NodeInspectorProps> = ({
                   </h4>
                 </div>
                 <span className="text-[11px] font-bold text-[#6C6799]">
-                  {defaultMinutes}m {problem.difficulty === 'Hard' ? 'Hard limit' : 'focus cap'}
+                  {defaultMinutes}m{' '}
+                  {problem.isWarmup
+                    ? 'warm-up sprint'
+                    : problem.difficulty === 'Hard'
+                    ? 'Hard limit'
+                    : 'focus cap'}
                 </span>
               </div>
 
